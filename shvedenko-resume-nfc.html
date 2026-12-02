@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шведенко Александр — антикризисное управление · консалтинг для малого бизнеса</title>
+<style>
+  :root{
+    --ink:#182234; --body:#2c3a50; --muted:#68758c;
+    --accent:#0e6e5c; --accent-soft:#e6f3ef; --gold:#c9a24b;
+    --bg:#f4f6f9; --card:#ffffff; --line:#e3e8ef;
+    --dark:#101b2d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--body); background:var(--bg); line-height:1.62; font-size:15.5px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+  /* ── Шапка ── */
+  .hero{background:linear-gradient(160deg,var(--dark) 0%,#1a2c49 60%,#144457 100%);color:#fff;padding:34px 0 28px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.25),transparent 70%)}
+  .hero::before{content:"";position:absolute;left:-60px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(14,110,92,.35),transparent 70%)}
+  .hero .wrap{position:relative;z-index:1}
+  .initials{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--gold),#e6c877);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#1d2740;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);letter-spacing:1px}
+  h1{font-size:clamp(1.5rem,5.6vw,2.2rem);line-height:1.2;letter-spacing:.3px}
+  h1 .last{color:var(--gold)}
+  .role{color:#aee6d8;font-weight:600;font-size:clamp(.92rem,3.6vw,1.06rem);margin:6px 0 14px}
+  .contacts{display:flex;flex-wrap:wrap;gap:8px}
+  .contacts a,.contacts span{display:inline-flex;align-items:center;gap:7px;color:#dbe6f5;text-decoration:none;font-size:13.5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:999px;transition:background .2s}
+  .contacts a:hover{background:rgba(255,255,255,.2)}
+  .nfc-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;color:#9fb3cf;border:1.5px dashed rgba(255,255,255,.35);border-radius:999px;padding:7px 15px}
+  .nfc-badge b{color:var(--gold)}
+  .nfc-badge .extra{display:none}
+  @media (min-width:480px){.nfc-badge .extra{display:inline}}
+
+  /* ── Секции ── */
+  main{padding:26px 0 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(16,27,45,.06)}
+  h2{font-size:17px;color:var(--ink);text-transform:uppercase;letter-spacing:1.2px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
+  h2 .ico{font-size:18px}
+  .card p.lead{font-size:15.5px}
+  .card p.lead b{color:var(--ink)}
+
+  ul.list{list-style:none}
+  ul.list li{position:relative;padding-left:22px;margin-bottom:9px}
+  ul.list li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  ul.list li b{color:var(--ink)}
+
+  .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:10px}
+  .job-head .ttl{font-weight:700;color:var(--ink);font-size:16px}
+  .job-head .when{font-size:13px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;font-weight:600;white-space:nowrap}
+  .job-sub{font-size:13.5px;color:var(--muted);margin:-6px 0 12px}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+
+  /* ── Навыки ── */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:600px){.skills{grid-template-columns:1fr}}
+  .skill{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .skill .name{font-weight:700;color:var(--accent);font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+  .skill p{font-size:13.5px;color:var(--body)}
+
+  /* ── Чипы хобби ── */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:600}
+
+  /* ── Качества ── */
+  .qualities{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:600px){.qualities{grid-template-columns:1fr}}
+  .q{border-left:3px solid var(--gold);background:#fffdf5;padding:11px 14px;border-radius:0 12px 12px 0;font-size:13.5px}
+  .q b{color:var(--ink);display:block;margin-bottom:3px;font-size:14px}
+
+  footer{background:var(--dark);color:#8fa3c0;text-align:center;padding:20px 16px 26px;font-size:12.5px}
+  footer b{color:#dbe6f5}
+  .fade{opacity:0;transform:translateY(14px);animation:up .6s ease forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+  .card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.14s}.card:nth-child(4){animation-delay:.2s}.card:nth-child(5){animation-delay:.26s}.card:nth-child(6){animation-delay:.3s}.card:nth-child(7){animation-delay:.34s}.card:nth-child(8){animation-delay:.38s}.card:nth-child(9){animation-delay:.42s}
+  @media print{.fade{animation:none;opacity:1}.hero{padding:20px}.card{box-shadow:none;page-break-inside:avoid}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="initials">ША</div>
+    <h1>Шведенко <span class="last">Александр</span> Юрьевич</h1>
+    <div class="role">Антикризисное управление · управленческий консалтинг для малого бизнеса</div>
+    <div class="contacts">
+      <a href="tel:+79132417100">📞 +7-913-241-7100</a>
+      <a href="tel:+79021443021">📱 +7-902-144-3021</a>
+      <a href="mailto:sitro95_95@mail.ru">✉️ sitro95_95@mail.ru</a>
+      <span>📍 Барнаул · Новосибирск</span>
+      <span>🇷🇺 Гражданство РФ</span>
+    </div>
+    <div class="nfc-badge">📲 Открыто по <b>NFC-метке</b> <span class="extra">· резюме всегда под рукой</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="card fade">
+      <h2><span class="ico">👤</span> О себе</h2>
+      <p class="lead"><b>Специалист на пересечении права, менеджмента и практической автоматизации.</b> Юридическое образование (специалитет, 2025), магистратура по менеджменту в МИЭМИС АлтГУ (выпуск 2027) и три года собственного микропроизводства. Малый бизнес знаю изнутри: себестоимость и трудоёмкость, продажи, работа с клиентом, экономика доставки и каналы привлечения. Функции, которые готов закрыть: диагностика бизнеса, финансовый анализ и юнит-экономика, претензионно-исковая работа, оптимизация процессов с ИИ-инструментами. Формат — полная занятость, гибрид или удалённо, с выездами к заказчику.</p>
+    </div>
+
+    <div class="card fade">
+      <h2><span class="ico">💼</span> Опыт работы</h2>
+      <div class="job-head"><span class="ttl">Собственное микропроизводство мебели — пуфы и банкетки в технике каретной стяжки</span><span class="when">2019 — н. в. (с 2022 в ограниченном объёме)</span></div>
+      <div class="job-sub">Барнаул · владелец / мастер / продажи</div>
+      <ul class="list">
+        <li>Организовал <b>полный производственный цикл с нуля</b>: закупка материалов, раскрой, сборка, обивка изделий в технике каретной стяжки; производство — основной источник личного дохода (2019–2022).</li>
+        <li>Вёл продажи через <b>Авито</b> как основной канал: объявления, переговоры, сопровождение сделок; доставка по Барнаулу и в Новосибирск с расчётом <b>юнит-экономики доставки</b>.</li>
+        <li>Рассчитывал <b>себестоимость и трудоёмкость</b> каждой позиции; управлял ценой и ассортиментом на основе расчётов.</li>
+        <li>Применял <b>платное продвижение (VK-реклама)</b> — практический вывод: канал оправдывает бюджет только при системной воронке (оффер, посадочная страница, аналитика).</li>
+        <li>Вёл <b>весь цикл работы с клиентом</b> лично — от первичного запроса до передачи готового изделия.</li>
+      </ul>
+      <div class="divider"></div>
+      <div class="job-head"><span class="ttl">«Автоматизация мастерской» — охранно-сигнализационная система</span><span class="when">октябрь 2025</span></div>
+      <div class="job-sub">Собственный инженерный проект · полный цикл разработки · от идеи до эксплуатации</div>
+      <ul class="list">
+        <li>Спроектировал и собрал устройство на микроконтроллере <b>ATmega8</b>: наружная подсветка, звуковой оповещатель, фоторезисторы, шина 1-Wire.</li>
+        <li>Разработал <b>печатные платы</b> (Sprint-Layout, ревизия 3.0, USB-мост CH340, контроль зазоров 0,15 мм), самостоятельно выполнил травление и пайку SMD.</li>
+        <li>Написал <b>прошивку на C</b> в паре с ИИ-ассистентом (GitHub Copilot): цикл «правка — прошивка — испытание на объекте» без внешнего программиста.</li>
+        <li>Смонтировал систему на объекте — <b>работает с октября 2025 г. по настоящее время</b>. Итог: полный цикл разработки встраиваемой электроники освоен за один месяц.</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <h2><span class="ico">🎓</span> Образование и самообразование</h2>
+      <div class="job-head"><span class="ttl">АлтГУ · МИЭМИС — магистратура, направление «Менеджмент»</span><span class="when">2025 — 2027</span></div>
+      <div class="job-sub">Международный институт экономики, менеджмента и информационных систем</div>
+      <div class="job-head"><span class="ttl">АлтГУ · юридический факультет — специалитет «Юриспруденция»</span><span class="when">диплом 2025</span></div>
+      <ul class="list" style="margin-top:10px">
+        <li><b>Практика:</b> стажировка в судах — гражданские и административные дела; подготовка исков, жалоб и претензионной документации.</li>
+        <li><b>Системный план делового чтения</b> (окт. 2026 — фев. 2027): Котлер и Келлер (в работе); далее Голдратт, Друкер, М. Афанасьев (P&amp;L, Cash Flow), Бакшт, Коллинз, Кови; личный глоссарий терминов.</li>
+        <li><b>Курс «Цифровой маркетинг»</b> (АлтГУ, 2026): практическая работа с LLM и ИИ-агентами, транскрибация лекционных материалов.</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <h2><span class="ico">🛠</span> Профессиональные навыки</h2>
+      <div class="skills">
+        <div class="skill"><div class="name">⚖️ Право</div><p>Претензионно-исковая работа, гражданские и административные дела, договорная документация.</p></div>
+        <div class="skill"><div class="name">📊 Управление и бизнес</div><p>Себестоимость и юнит-экономика, организация производства, продажи, экономика доставки.</p></div>
+        <div class="skill"><div class="name">🔌 Электроника</div><p>Проектирование печатных плат (Sprint-Layout), пайка SMD, микроконтроллеры на C (ATmega).</p></div>
+        <div class="skill"><div class="name">🤖 ИИ-инструменты</div><p>AI-разработка (GitHub Copilot), LLM-сервисы (DeepSeek, Z.ai) в ежедневной практике.</p></div>
+        <div class="skill"><div class="name">📣 Маркетинг</div><p>Продажи на Авито; сегментация ЦА, индекс аффинности, веб-аналитика, Tilda.</p></div>
+        <div class="skill"><div class="name">💻 Компьютерная среда</div><p>Windows, Microsoft Office, Visual Studio, Sprint-Layout, современные ИИ-сервисы.</p></div>
+      </div>
+    </div>
+
+    <div class="card fade">
+      <h2><span class="ico">🏅</span> Личные и деловые качества</h2>
+      <div class="qualities">
+        <div class="q"><b>Самостоятельность</b>производство и инженерный проект выполнены единолично, с нуля</div>
+        <div class="q"><b>Доведение до результата</b>проекты доводятся до эксплуатации, а не до макета</div>
+        <div class="q"><b>Быстрая обучаемость</b>новая техническая область освоена до работающей системы за месяц</div>
+        <div class="q"><b>Экономическое мышление</b>решения на основе расчётов себестоимости и рентабельности</div>
+        <div class="q"><b>Дисциплина</b>системный план самообразования с ежедневным учётом времени</div>
+      </div>
+    </div>
+
+    <div class="card fade">
+      <h2><span class="ico">🏆</span> Достижения и дополнительно</h2>
+      <ul class="list">
+        <li><b>Гран-при конкурса ансамблей</b> (класс фортепиано), период обучения в музыкальной школе.</li>
+        <li><b>Водительское удостоверение категории B</b>, личный автомобиль.</li>
+        <li>По запросу предоставляются <b>фотоматериалы и документация</b> проекта автоматизации.</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <h2><span class="ico">🎸</span> Хобби и увлечения</h2>
+      <div class="chips">
+        <span class="chip">🎹 Фортепиано</span><span class="chip">🎸 Гитара</span><span class="chip">🔧 Ремонт электроники</span>
+        <span class="chip">🚴 Велопрогулки</span><span class="chip">🎣 Рыбалка</span><span class="chip">📚 Чтение</span><span class="chip">🎧 Музыка</span><span class="chip">🚀 Саморазвитие</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <b>Шведенко Александр Юрьевич</b> · антикризисное управление · консалтинг для малого бизнеса<br>
+  Барнаул · +7-913-241-7100 · sitro95_95@mail.ru
+</footer>
+
+</body>
+</html>
